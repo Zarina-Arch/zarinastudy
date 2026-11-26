@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zarinastudy — Қабылдау комиссиясы</title>
+<style>
+:root{--bg:#fbfbfa;--card:#fff;--tx:#14161a;--mu:#5b6270;--ac:#1f5eff;--ac2:#e8efff;--bd:#e3e5ea;--ok:#12805c;--er:#c63a3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131418;--card:#1b1d23;--tx:#eceef2;--mu:#9aa1b0;--ac:#6f95ff;--ac2:#202a45;--bd:#2c2f38;--ok:#3ecf9b;--er:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131418;--card:#1b1d23;--tx:#eceef2;--mu:#9aa1b0;--ac:#6f95ff;--ac2:#202a45;--bd:#2c2f38;--ok:#3ecf9b;--er:#ff7b7b;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html[lang=kk] .ru,html[lang=ru] .kk{display:none!important}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd)}
+.nav{max-width:1000px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px}
+.logo{font-weight:800;font-size:18px;color:var(--tx);text-decoration:none;margin-right:auto}
+.logo b{color:var(--ac)}
+.nav a.l{color:var(--mu);text-decoration:none;font-size:14px}
+@media(max-width:640px){.nav a.l{display:none}}
+.lang{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer}
+main{max-width:1000px;margin:auto;padding:0 16px}
+.hero{padding:48px 0 28px}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+.sub{color:var(--mu);max-width:620px;font-size:17px}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.g{background:var(--ac2);color:var(--ac)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 8px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.st b{display:block;font-size:26px;color:var(--ac)}.st span{color:var(--mu);font-size:14px}
+section{padding:36px 0}
+h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--mu);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,select:focus{outline:2px solid var(--ac);outline-offset:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.f{margin-bottom:14px}
+.msg{margin-top:14px;padding:14px;border-radius:12px;display:none}
+.msg.ok{display:block;background:var(--ac2);color:var(--tx)}
+.msg.er{display:block;color:var(--er);border:1px solid var(--er)}
+.docs{list-style:none;margin:0;padding:0}
+.docs li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--bd)}
+.docs li:last-child{border:0}
+.docs input{width:20px;height:20px;margin-top:3px;accent-color:var(--ac);flex:none}
+.docs small{display:block;color:var(--mu)}
+.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.sub-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.sub-t b{font-size:15px}.sub-t span{color:var(--mu);font-size:13px}
+.res{text-align:center;padding:20px;background:var(--ac2);border-radius:14px;margin-top:6px}
+.res b{font-size:44px;color:var(--ac);line-height:1}
+.res small{display:block;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left}
+details{border-bottom:1px solid var(--bd);padding:14px 0}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--mu);margin:8px 0 0}
+.wa,.ig{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;border-radius:10px;padding:12px 20px;font-weight:600;font-size:15px}
+.wa{background:#1fa855}.ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#8a3ab9)}
+.wa svg,.ig svg{width:20px;height:20px;fill:currentColor}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;width:56px;height:56px;border-radius:50%;background:#1fa855;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.fab svg{width:30px;height:30px;fill:#fff}
+.cg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cc{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cc p{margin:0;color:var(--mu)}
+footer{border-top:1px solid var(--bd);margin-top:30px;padding:24px 16px;color:var(--mu);font-size:14px}
+footer div{max-width:1000px;margin:auto}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#top">Zarina<b>study</b></a>
+<a class="l" href="#apply"><span class="kk">Онлайн өтінім</span><span class="ru">Онлайн-заявка</span></a>
+<a class="l" href="#docs"><span class="kk">Құжаттар</span><span class="ru">Документы</span></a>
+<a class="l" href="#calc"><span class="kk">ҰБТ калькуляторы</span><span class="ru">Калькулятор ЕНТ</span></a>
+<a class="l" href="#faq">FAQ</a>
+<a class="l" href="#contact"><span class="kk">Байланыс</span><span class="ru">Контакты</span></a>
+<button class="lang" id="lg" aria-label="Language">РУС</button>
+</div></header>
+
+<main id="top">
+<div class="hero">
+<h1><span class="kk">Қабылдау комиссиясы:<br>өтінімді онлайн жібер</span><span class="ru">Приёмная комиссия:<br>подай заявку онлайн</span></h1>
+<p class="sub"><span class="kk">Өтінім беріңіз, құжат тізімін тексеріңіз және ҰБТ балыңызды есептеңіз — бәрі бір бетте.</span><span class="ru">Подайте заявку, проверьте список документов и рассчитайте балл ЕНТ — всё на одной странице.</span></p>
+<div class="row"><a class="btn" href="#apply"><span class="kk">Өтінім беру</span><span class="ru">Подать заявку</span></a><a class="btn g" href="#calc"><span class="kk">Балды есептеу</span><span class="ru">Рассчитать балл</span></a>
+<a class="wa" href="https://wa.me/qr/EXPB7SQN4IYYO1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.2.1.8-.1 1.400z"/></svg>WhatsApp</a>
+<a class="ig" href="https://www.instagram.com/zarinastudy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17.300 5.800a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200z"/></svg>Instagram</a></div>
+<div class="stats">
+<div class="st"><b>140</b><span class="kk">ҰБТ ең жоғары балл</span><span class="ru">максимум баллов ЕНТ</span></div>
+<div class="st"><b>7</b><span class="kk">құжат тізімде</span><span class="ru">документов в списке</span></div>
+<div class="st"><b>3 мин</b><span class="kk">өтінім толтыру</span><span class="ru">на заполнение заявки</span></div>
+</div>
+</div>
+
+<section id="apply">
+<h2><span class="kk">Онлайн өтінім</span><span class="ru">Онлайн-заявка</span></h2>
+<p class="lead"><span class="kk">Деректерді толтырыңыз — комиссия сізбен байланысады.</span><span class="ru">Заполните данные — комиссия свяжется с вами.</span></p>
+<div class="card"><form id="fm" onsubmit="return false" novalidate>
+<div class="g2">
+<div class="f"><label><span class="kk">Аты-жөні</span><span class="ru">ФИО</span></label><input id="n" autocomplete="name" placeholder="Асқар Нұрлан"></div>
+<div class="f"><label>ЖСН / ИИН</label><input id="i" inputmode="numeric" maxlength="12" placeholder="12 цифр"></div>
+<div class="f"><label><span class="kk">Телефон</span><span class="ru">Телефон</span></label><input id="p" type="tel" autocomplete="tel" placeholder="+7 7XX XXX XX XX"></div>
+<div class="f"><label>Email</label><input id="e" type="email" autocomplete="email" placeholder="name@mail.kz"></div>
+<div class="f"><label><span class="kk">Білім беру бағдарламасы</span><span class="ru">Образовательная программа</span></label>
+<select id="pr"><option>Ақпараттық жүйелер / Информационные системы</option><option>Есеп және аудит / Учёт и аудит</option><option>Құқықтану / Юриспруденция</option><option>Педагогика / Педагогика</option><option>Құрылыс / Строительство</option><option>Медицина / Медицина</option></select></div>
+<div class="f"><label><span class="kk">Оқу тілі</span><span class="ru">Язык обучения</span></label><select id="ln"><option>Қазақша / Казахский</option><option>Русский / Орыс</option></select></div>
+<div class="f"><label><span class="kk">ҰБТ балы (0–140)</span><span class="ru">Балл ЕНТ (0–140)</span></label><input id="sc" type="number" min="0" max="140" placeholder="95"></div>
+<div class="f"><label><span class="kk">Қаржыландыру</span><span class="ru">Финансирование</span></label><select id="fn"><option>Грант</option><option>Ақылы / Платное</option></select></div>
+</div>
+<button class="btn" id="sb"><span class="kk">Өтінімді жіберу</span><span class="ru">Отправить заявку</span></button>
+<div id="ms" class="msg" role="status"></div>
+</form></div>
+</section>
+
+<section id="docs">
+<h2><span class="kk">Құжаттар тізімі</span><span class="ru">Список документов</span></h2>
+<p class="lead"><span class="kk">Тапсырғаныңызды белгілеңіз. Нақты тізімді комиссиядан нақтылаңыз.</span><span class="ru">Отмечайте, что уже собрали. Точный перечень уточняйте в комиссии.</span></p>
+<div class="card">
+<div class="sub-t"><b id="dc">0 / 7</b><span class="kk">дайын</span><span class="ru">готово</span></div>
+<div class="bar"><i id="db"></i></div>
+<ul class="docs" id="dl"></ul>
+</div>
+</section>
+
+<section id="calc">
+<h2><span class="kk">ҰБТ балл калькуляторы</span><span class="ru">Калькулятор баллов ЕНТ</span></h2>
+<p class="lead"><span class="kk">Әр пәннен нәтижені енгізіңіз — жалпы балл 140 балдық шкала бойынша шығады.</span><span class="ru">Введите результаты по предметам — общий балл по 140-балльной шкале.</span></p>
+<div class="card">
+<div class="g2" id="cg"></div>
+<div class="res"><b id="tt">0</b> <span style="font-size:20px;color:var(--mu)">/ 140</span><small id="pc">0%</small></div>
+<div class="row"><button class="btn g" id="cl"><span class="kk">Тазарту</span><span class="ru">Очистить</span></button><button class="btn" id="use"><span class="kk">Өтінімге қою</span><span class="ru">Подставить в заявку</span></button></div>
+<h3 style="margin:22px 0 6px;font-size:16px"><span class="kk">2 балдық тапсырмалар ережесі</span><span class="ru">Правила заданий на 2 балла</span></h3>
+<table>
+<tr><td><span class="kk">Толық дұрыс</span><span class="ru">Полностью верно</span></td><td>2</td></tr>
+<tr><td><span class="kk">Дәл бір қате</span><span class="ru">Ровно одна ошибка</span></td><td>1</td></tr>
+<tr><td><span class="kk">Екі не одан көп қате / жауап жоқ</span><span class="ru">Две и более ошибок / нет ответа</span></td><td>0</td></tr>
+</table>
+<p style="color:var(--mu);font-size:13px;margin:12px 0 0"><span class="kk">Нәтиже ресми емес. Ресми балды Ұлттық тестілеу орталығы береді.</span><span class="ru">Результат неофициальный. Официальный балл выдаёт Национальный центр тестирования.</span></p>
+</div>
+</section>
+
+<section id="contact">
+<h2><span class="kk">Бізбен байланыс</span><span class="ru">Связаться с нами</span></h2>
+<p class="lead"><span class="kk">Сұрағыңыз бар ма? Жазыңыз — жауап береміз.</span><span class="ru">Есть вопросы? Напишите — ответим.</span></p>
+<div class="cg3">
+<div class="card cc"><b>WhatsApp</b><p><span class="kk">Қабылдау комиссиясына тікелей жазыңыз.</span><span class="ru">Напишите приёмной комиссии напрямую.</span></p><a class="wa" href="https://wa.me/qr/EXPB7SQN4IYYO1" target="_blank" rel="noopener"><span class="kk">WhatsApp-қа жазу</span><span class="ru">Написать в WhatsApp</span></a></div>
+<div class="card cc"><b>Instagram</b><p><span class="kk">Жаңалықтар мен хабарландырулар.</span><span class="ru">Новости и объявления.</span></p><a class="ig" href="https://www.instagram.com/zarinastudy" target="_blank" rel="noopener"><span class="kk">Instagram-ға өту</span><span class="ru">Открыть Instagram</span></a></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<details><summary><span class="kk">ҰБТ-да неше тапсырма бар?</span><span class="ru">Сколько заданий в ЕНТ?</span></summary><p><span class="kk">120 тапсырма, ең жоғары балл — 140, уақыты — 240 минут.</span><span class="ru">120 заданий, максимум 140 баллов, время — 240 минут.</span></p></details>
+<details><summary><span class="kk">Өтінімді қалай жібереміз?</span><span class="ru">Как отправить заявку?</span></summary><p><span class="kk">Форманы толтырып, «Жіберу» түймесін басыңыз. Өтінім нөмірін сақтап қойыңыз.</span><span class="ru">Заполните форму и нажмите «Отправить». Сохраните номер заявки.</span></p></details>
+<details><summary><span class="kk">Бейіндік пән неге 50 балл береді?</span><span class="ru">Почему профильный предмет даёт 50 баллов?</span></summary><p>30 + 10 × 2 = 50.</p></details>
+</section>
+</main>
+
+<a class="fab" href="https://wa.me/qr/EXPB7SQN4IYYO1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.2.1.8-.1 1.400z"/></svg></a>
+<footer><div><b>Zarinastudy</b> · <span class="kk">Қабылдау комиссиясы</span><span class="ru">Приёмная комиссия</span> · <a href="https://wa.me/qr/EXPB7SQN4IYYO1" style="color:var(--ac)">WhatsApp</a> · <a href="https://www.instagram.com/zarinastudy" style="color:var(--ac)">Instagram</a></div></footer>
+
+<script>
+(function(){
+var L=document.documentElement,lg=document.getElementById('lg');
+function T(k,r){return L.lang==='kk'?k:r}
+lg.onclick=function(){L.lang=L.lang==='kk'?'ru':'kk';lg.textContent=L.lang==='kk'?'РУС':'ҚАЗ';try{localStorage.setItem('lg',L.lang)}catch(e){}};
+try{var s=localStorage.getItem('lg');if(s==='ru')lg.onclick()}catch(e){}
+var $=function(i){return document.getElementById(i)};
+
+/* documents */
+var D=[["Өтінім / Заявление","Комиссия бланкісі немесе онлайн / Бланк комиссии или онлайн"],
+["Жеке куәлік көшірмесі / Копия удостоверения личности","Түпнұсқа көрсету үшін / Оригинал для сверки"],
+["Аттестат / диплом + қосымша / с приложением","Түпнұсқа / Оригинал"],
+["ҰБТ сертификаты / Сертификат ЕНТ","Қолданыс мерзімі ішінде / В пределах срока действия"],
+["Медициналық анықтама 075/у / Мед. справка 075/у","Флюорография және екпе картасы / Флюорография и прививочная карта"],
+["Фото 3×4 (6 дана / 6 шт.)","Түрлі-түсті / Цветные"],
+["Жеңілдік құжаты / Документ о льготе","Бар болса / При наличии"]];
+var dl=$('dl'),st={};try{st=JSON.parse(localStorage.getItem('dc')||'{}')}catch(e){}
+D.forEach(function(d,k){var a=d[0].split(' / '),b=d[1].split(' / '),li=document.createElement('li');
+li.innerHTML='<input type="checkbox" id="d'+k+'"'+(st[k]?' checked':'')+'><label for="d'+k+'" style="margin:0;color:var(--tx);font-size:16px;font-weight:500"><span class="kk">'+a[0]+'</span><span class="ru">'+(a[1]||a[0])+'</span><small style="font-weight:400"><span class="kk">'+b[0]+'</span><span class="ru">'+(b[1]||b[0])+'</span></small></label>';
+li.firstChild.onchange=function(){st[k]=this.checked;try{localStorage.setItem('dc',JSON.stringify(st))}catch(e){}pg()};dl.appendChild(li)});
+function pg(){var n=dl.querySelectorAll('input:checked').length;$('dc').textContent=n+' / '+D.length;$('db').style.width=n/D.length*100+'%'}pg();
+
+/* calculator */
+var S=[["Қазақстан тарихы","История Казахстана",20,0],["Оқу сауаттылығы","Грамотность чтения",10,0],["Математикалық сауаттылық","Мат. грамотность",10,0],["1-бейіндік пән","1-й профильный предмет",30,20],["2-бейіндік пән","2-й профильный предмет",30,20]];
+var cg=$('cg'),inp=[];
+S.forEach(function(s,k){var c=document.createElement('div');c.className='f';
+var h='<div class="sub-t"><b><span class="kk">'+s[0]+'</span><span class="ru">'+s[1]+'</span></b><span id="sub'+k+'">0 / '+(s[2]+s[3])+'</span></div><label><span class="kk">1 балдық: дұрыс жауап</span><span class="ru">1 балл: верных ответов</span> (0–'+s[2]+')</label><input type="number" min="0" max="'+s[2]+'" inputmode="numeric" data-k="'+k+'" data-t="a">';
+if(s[3])h+='<label style="margin-top:8px"><span class="kk">2 балдық: жиналған балл</span><span class="ru">2 балла: набранные баллы</span> (0–'+s[3]+')</label><input type="number" min="0" max="'+s[3]+'" inputmode="numeric" data-k="'+k+'" data-t="b">';
+c.innerHTML=h;cg.appendChild(c)});
+cg.querySelectorAll('input').forEach(function(i){inp.push(i);i.oninput=calc});
+function v(i){var n=parseInt(i.value,10)||0,m=+i.max;if(n<0)n=0;if(n>m){n=m;i.value=m}return n}
+function calc(){var sums=S.map(function(){return 0});inp.forEach(function(i){sums[+i.dataset.k]+=v(i)});
+var t=0;sums.forEach(function(x,k){t+=x;$('sub'+k).textContent=x+' / '+(S[k][2]+S[k][3])});
+$('tt').textContent=t;$('pc').textContent=Math.round(t/140*100)+'%';return t}
+$('cl').onclick=function(){inp.forEach(function(i){i.value=''});calc()};
+$('use').onclick=function(){$('sc').value=calc();location.hash='apply'};
+
+/* form */
+function msg(t,c){var m=$('ms');m.className='msg '+c;m.textContent=t}
+$('sb').onclick=function(){
+var n=$('n').value.trim(),i=$('i').value.trim(),p=$('p').value.trim(),e=$('e').value.trim(),sc=$('sc').value;
+if(n.length<3)return msg(T('Аты-жөніңізді енгізіңіз.','Введите ФИО.'),'er');
+if(!/^\d{12}$/.test(i))return msg(T('ЖСН 12 саннан тұруы керек.','ИИН должен состоять из 12 цифр.'),'er');
+if(p.replace(/\D/g,'').length<10)return msg(T('Телефон нөмірін тексеріңіз.','Проверьте номер телефона.'),'er');
+if(!/^\S+@\S+\.\S+$/.test(e))return msg(T('Email дұрыс емес.','Некорректный email.'),'er');
+if(sc===''||+sc<0||+sc>140)return msg(T('ҰБТ балы 0–140 аралығында болуы керек.','Балл ЕНТ должен быть от 0 до 140.'),'er');
+var no='A-'+Date.now().toString().slice(-7);
+msg(T('Өтінім қабылданды! Нөмірі: ','Заявка принята! Номер: ')+no+T('. Құжаттарды тізім бойынша дайындаңыз.','. Подготовьте документы по списку.'),'ok');
+$('fm').querySelectorAll('input').forEach(function(x){x.value=''});
+};
+})();
+</script>
+</body>
+</html>
